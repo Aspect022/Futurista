@@ -602,6 +602,6 @@ This project was built as a hackathon submission for **Code Clash** — one of I
 
 *Futurista — Breakdown → Breakthrough*
 
-[![Live Demo](https://img.shields.io/badge/🌐_Try_It_Now-ba--50f8fb.netlify.app-00C7B7?style=for-the-badge)](https://ba-50f8fb.netlify.app)
+[![Live Demo](https://img.shields.io/badge/🌐_Try_It_Now-Futurista_mobile-00C7B7?style=for-the-badge)](https://magnificent-tulumba-50f8fb.netlify.app/)
 
 </div>
