@@ -115,8 +115,8 @@ export default function WhatIfAnalysisPage({ params }: { params: Promise<{ id: s
         body: JSON.stringify({
           vehicleData: {
             model: carInfo.model,
-            mileage: 45000,
-            health: 92,
+            mileage: 15600,
+            health: 48,
             tireCondition: "Good (4.0mm)",
             brakeCondition: "Worn (3.1mm)"
           },

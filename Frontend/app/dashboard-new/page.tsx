@@ -190,7 +190,7 @@ export default function MyCarDashboard() {
               <div className="flex-1 text-center md:text-left">
                 <div className="flex items-center justify-center md:justify-start gap-2 mb-1">
                   <Car className="h-5 w-5 text-muted-foreground" />
-                  <h2 className="text-xl font-bold text-foreground">Your {v.model} (2021)</h2>
+                  <h2 className="text-xl font-bold text-foreground">Your {v.model} (2023)</h2>
                 </div>
                 <p className="text-sm text-muted-foreground mb-4">15,600 km · Last checked {v.lastUpdated}</p>
 
@@ -236,7 +236,7 @@ export default function MyCarDashboard() {
 
             <div className="flex items-center gap-2 mt-4 pt-3 border-t border-border">
               <div className="h-1.5 w-1.5 bg-green-500 rounded-full animate-pulse" />
-              <span className="text-xs text-muted-foreground">Powered by Llama 3 AI</span>
+              <span className="text-xs text-muted-foreground">AI answers can be wrong. Check with a mechanic.</span>
             </div>
           </div>
 
@@ -350,7 +350,7 @@ export default function MyCarDashboard() {
           </div>
           <div className="flex items-center gap-2 mt-2">
             <div className="h-1.5 w-1.5 bg-green-500 rounded-full animate-pulse" />
-            <span className="text-xs text-muted-foreground">Powered by Llama 3 AI</span>
+            <span className="text-xs text-muted-foreground">AI answers can be wrong. Check with a mechanic.</span>
           </div>
         </DialogContent>
       </Dialog>

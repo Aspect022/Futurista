@@ -14,7 +14,11 @@
 [![Groq](https://img.shields.io/badge/Groq_Llama_3-FF6B35?style=for-the-badge&logo=meta&logoColor=white)](https://console.groq.com/)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-https://futurista.vercel.app/-00C7B7?style=for-the-badge)]((https://futurista.vercel.app/))
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-https://futurista.vercel.app/-00C7B7?style=for-the-badge)](https://futurista.vercel.app/)
+
+[![Watch the demo](docs/cover.webp)](https://jayeshrl.vercel.app/projects?project=futurista)
+
+**[Watch the 65-second demo](https://jayeshrl.vercel.app/projects?project=futurista)**. It is a prototype and the car in it is a sample.
 
 [![Platform](https://img.shields.io/badge/Platform-Web_%7C_iOS_%7C_Android-6366f1?style=for-the-badge)](https://flutter.dev/)
 

@@ -169,7 +169,7 @@ export function AskMyCar() {
             </div>
             <div className="flex items-center gap-1.5 mt-2">
               <div className="h-1.5 w-1.5 bg-green-500 rounded-full animate-pulse" />
-              <span className="text-[10px] text-muted-foreground">Powered by Llama 3 AI</span>
+              <span className="text-[10px] text-muted-foreground">AI answers can be wrong. Check with a mechanic.</span>
             </div>
           </form>
         </div>

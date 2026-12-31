@@ -44,16 +44,16 @@ export function TrendsChart({ data }: { data: TrendsData }) {
           <div className="h-72 w-full">
             <ChartContainer
               config={{
-                value: { label: "Health", color: "hsl(var(--foreground))" },
+                value: { label: "Health", color: "var(--foreground)" },
               }}
               className="h-full w-full"
             >
               <LineChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
-                <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" />
-                <XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }} />
-                <YAxis stroke="hsl(var(--muted-foreground))" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }} />
+                <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
+                <XAxis dataKey="day" stroke="var(--muted-foreground)" tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
+                <YAxis stroke="var(--muted-foreground)" tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
                 <Tooltip content={<ChartTooltipContent />} />
-                <Line type="monotone" dataKey="value" stroke="hsl(var(--foreground))" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="value" stroke="var(--foreground)" strokeWidth={2} dot={false} />
               </LineChart>
             </ChartContainer>
           </div>

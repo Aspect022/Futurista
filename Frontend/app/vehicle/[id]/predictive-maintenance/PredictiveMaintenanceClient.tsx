@@ -268,7 +268,7 @@ export function PredictiveMaintenanceClient({
           </div>
           <div className="flex items-center gap-2 mt-2">
             <div className="h-1.5 w-1.5 bg-green-500 rounded-full animate-pulse" />
-            <span className="text-xs text-muted-foreground">Powered by Llama 3 AI</span>
+            <span className="text-xs text-muted-foreground">AI answers can be wrong. Check with a mechanic.</span>
           </div>
         </DialogContent>
       </Dialog>

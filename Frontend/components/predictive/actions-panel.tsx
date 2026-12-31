@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { MapPin, Clock3, DollarSign, Calendar } from "lucide-react"
+import { MapPin, Clock3, IndianRupee, Calendar } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function ActionsPanel({ vehicleId }: { vehicleId: string }) {
@@ -8,13 +8,13 @@ export function ActionsPanel({ vehicleId }: { vehicleId: string }) {
       center: "Downtown Service Center",
       address: "120 Market St.",
       eta: "Tomorrow, 10:30 AM",
-      cost: "$180 - $240",
+      cost: "₹1,800 – ₹2,400",
     },
     {
       center: "Northside Maintenance Hub",
       address: "431 Woodland Ave.",
       eta: "In 2 days, 2:00 PM",
-      cost: "$150 - $210",
+      cost: "₹1,500 – ₹2,100",
     },
   ]
 
@@ -35,7 +35,7 @@ export function ActionsPanel({ vehicleId }: { vehicleId: string }) {
               <span>{a.eta}</span>
             </div>
             <div className="inline-flex items-center gap-2 text-foreground">
-              <DollarSign className="h-4 w-4 text-muted-foreground" />
+              <IndianRupee className="h-4 w-4 text-muted-foreground" />
               <span>{a.cost}</span>
             </div>
           </div>
