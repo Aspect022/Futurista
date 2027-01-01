@@ -8,7 +8,7 @@ import '../theme/app_theme.dart';
 const String groqApiKey = 'YOUR_GROQ_API_KEY_HERE';
 
 const String _groqUrl = 'https://api.groq.com/openai/v1/chat/completions';
-const String _model = 'llama-3.1-8b-instant';
+const String _model = 'openai/gpt-oss-20b';
 
 const String _systemPrompt =
     'You are the AI assistant for a Toyota Innova 2021 with 48% health score. '
@@ -437,7 +437,7 @@ class _AskMyCarScreenState extends State<AskMyCarScreen> {
         {'role': 'user', 'content': userMessage},
       ],
       'temperature': 0.7,
-      'max_tokens': 256,
+      'max_tokens': 900,
     });
 
     final response = await http
