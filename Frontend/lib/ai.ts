@@ -2,7 +2,8 @@
 const GROQ = process.env.GROQ_API_KEY
 const BASE = process.env.AI_BASE_URL || (GROQ ? "https://api.groq.com/openai/v1" : "https://generativelanguage.googleapis.com/v1beta/openai")
 const KEY = process.env.AI_API_KEY || GROQ || process.env.GEMINI_API_KEY
-const MODEL = process.env.AI_MODEL || (GROQ ? "llama-3.3-70b-versatile" : "gemini-helium")
+const MODEL = process.env.AI_MODEL || (GROQ ? "openai/gpt-oss-120b" : "gemini-helium")
+const THINKS = MODEL.includes("gpt-oss")
 
 // A small limit per visitor, so one person cannot use up the key. It resets when the server restarts.
 const calls = new Map<string, number[]>()
@@ -33,12 +34,14 @@ export async function ask(request: Request, system: string, user: string, maxTok
     body: JSON.stringify({
       model: MODEL,
       temperature: 0.3,
-      max_tokens: maxTokens,
+      // gpt-oss thinks before it answers, and the thinking counts towards the limit.
+      max_tokens: THINKS ? maxTokens + 800 : maxTokens,
       messages: [
         { role: "system", content: system },
         { role: "user", content: user },
       ],
       ...(MODEL.startsWith("gemini") && { reasoning_effort: "minimal" }),
+      ...(THINKS && { reasoning_effort: "low" }),
     }),
   })
   if (response.status === 429) throw new AiError("The AI is busy. Wait a minute and try again.", 429)
