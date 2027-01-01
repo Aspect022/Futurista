@@ -46,7 +46,7 @@ export function WearChart({ part, reading, trip = 0 }: { part: PartId; reading: 
         </>
       )}
       <text x={x(-km)} y={H - 10} className="fill-muted-foreground text-[11px]">{num(km)} km ago</text>
-      <text x={x(0)} y={H - 10} textAnchor="middle" className="fill-muted-foreground text-[11px]">today</text>
+      <text x={Math.max(x(0), L + 108)} y={H - 10} textAnchor="middle" className="fill-muted-foreground text-[11px]">today</text>
       <text x={W - R} y={H - 10} textAnchor="end" className="fill-muted-foreground text-[11px]">in {num(round(ahead))} km</text>
     </svg>
   )
