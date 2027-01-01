@@ -10,8 +10,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Futurista — Your Car\'s AI Mechanic',
-  description: 'AI-powered car health assistant that tells you what needs fixing, when it will break, and what to do about it — in plain English.',
+  title: 'Futurista: when will that part wear out?',
+  description: 'Two measurements of your brake pads or tyres show how long they will last, and whether they survive your next road trip.',
   icons: {
     icon: '/logo.jpg',
   },

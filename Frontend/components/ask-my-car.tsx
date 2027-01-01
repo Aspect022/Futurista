@@ -2,6 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Sparkles } from "lucide-react";
+import { askAi } from "@/components/car/use-car";
+import type { Car } from "@/lib/wear";
 
 interface Message {
   role: "user" | "assistant";
@@ -9,12 +11,12 @@ interface Message {
 }
 
 const QUICK_QUESTIONS = [
-  "Is my car safe to drive today?",
-  "How long until I need a service?",
-  "What does the brake warning mean?",
+  "What should I fix first?",
+  "Can I drive 300 km this weekend?",
+  "What happens if brake pads get too thin?",
 ];
 
-export function AskMyCar() {
+export function AskMyCar({ car }: { car?: Car }) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -41,28 +43,9 @@ export function AskMyCar() {
     setInput("");
     setIsLoading(true);
 
-    try {
-      const response = await fetch("/api/ask-car", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          question: question.trim(),
-          vehicleData: { model: "Toyota Innova", health: 48 },
-        }),
-      });
-      const data = await response.json();
-      setMessages((prev) => [...prev, { role: "assistant", content: data.answer }]);
-    } catch {
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: "assistant",
-          content: "I'm having trouble connecting right now. Try again in a moment, or book a mechanic check for peace of mind.",
-        },
-      ]);
-    } finally {
-      setIsLoading(false);
-    }
+    const reply = await askAi("ask-car", { question: question.trim(), car });
+    setMessages((prev) => [...prev, { role: "assistant", content: reply.text ?? reply.error ?? "" }]);
+    setIsLoading(false);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -105,7 +88,7 @@ export function AskMyCar() {
             {messages.length === 0 && (
               <div className="space-y-3">
                 <p className="text-xs text-muted-foreground text-center mt-2">
-                  Ask anything about your car&apos;s health
+                  Ask about the numbers on this page
                 </p>
                 {QUICK_QUESTIONS.map((q) => (
                   <button

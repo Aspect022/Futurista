@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -15,7 +16,9 @@ interface UnifiedNavbarProps {
 
 export function UnifiedNavbar({ includeFleetScore = false, fleetHealth = 48 }: UnifiedNavbarProps) {
   const [open, setOpen] = useState(false);
-  const isVisible = useScrollReveal(80);
+  const scrolled = useScrollReveal(80);
+  // The home page opens with a full-screen picture. Every other page shows the menu at once.
+  const isVisible = usePathname() !== '/' || scrolled;
 
   return (
     <AnimatePresence>
@@ -56,7 +59,7 @@ export function UnifiedNavbar({ includeFleetScore = false, fleetHealth = 48 }: U
                 Road Trip Check
               </Link>
               <Link href="/appointment-booking" className="text-sm text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors">
-                Book a Mechanic
+                Note for the Mechanic
               </Link>
             </div>
 
@@ -118,7 +121,7 @@ export function UnifiedNavbar({ includeFleetScore = false, fleetHealth = 48 }: U
                     Road Trip Check
                   </Link>
                   <Link href="/appointment-booking" className="py-2 text-sm text-gray-700 dark:text-gray-300" onClick={() => setOpen(false)}>
-                    Book a Mechanic
+                    Note for the Mechanic
                   </Link>
                   <Link href="/dashboard-new" onClick={() => setOpen(false)} className="mt-2">
                     <Button className="w-full bg-black text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-gray-200">Check My Car</Button>

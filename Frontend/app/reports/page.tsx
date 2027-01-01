@@ -122,7 +122,7 @@ export default function FleetQualityReportsPage() {
         })
       });
       const data = await response.json();
-      setSummary(data.summary);
+      setSummary(data.summary ?? data.error);
     } catch (error) {
       console.error("Error generating summary:", error);
     } finally {

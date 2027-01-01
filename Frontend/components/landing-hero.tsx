@@ -19,7 +19,7 @@ export function LandingHero() {
           loop
           muted
           playsInline
-          className="h-full w-full object-cover"
+          className="h-full w-full origin-bottom scale-[1.35] object-cover"
         >
           <source src="/Generated/Videos/Hero-Background.mp4" type="video/mp4" />
         </video>
@@ -49,8 +49,8 @@ export function LandingHero() {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="mt-6 text-lg text-gray-200 md:text-xl max-w-2xl mx-auto"
           >
-            Futurista uses AI to check your car&apos;s engine data and tell you
-            — in plain English — what needs fixing and when.
+            Two measurements of your brake pads or tyres are enough to see how long
+            they will last, and whether they survive your next road trip.
           </motion.p>
 
           <motion.div
@@ -63,7 +63,7 @@ export function LandingHero() {
               href="/dashboard-new"
               className="inline-flex items-center px-8 py-4 rounded-full bg-white text-black font-semibold text-lg hover:bg-white/90 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg"
             >
-              Check My Car Now — It&apos;s Free
+              Check my car
               <svg className="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>

@@ -23,7 +23,7 @@ import { ANOMALIES } from "@/lib/mock-data";
 type PredictiveMaintenanceClientProps = {
   v: any;
   predictedComponents: any[];
-  trends: any[];
+  trends: any;
 };
 
 export function PredictiveMaintenanceClient({
@@ -53,7 +53,7 @@ export function PredictiveMaintenanceClient({
         }),
       });
       const data = await response.json();
-      setExplanation(data.explanation);
+      setExplanation(data.explanation ?? data.error);
     } catch (error) {
       console.error("Explanation failed", error);
       setExplanation("Failed to generate explanation. Please try again.");
@@ -81,7 +81,7 @@ export function PredictiveMaintenanceClient({
                   </BreadcrumbItem>
                   <BreadcrumbSeparator />
                   <BreadcrumbItem>
-                    <BreadcrumbPage className="text-black font-medium">Health Report</BreadcrumbPage>
+                    <BreadcrumbPage className="text-foreground font-medium">Health Report</BreadcrumbPage>
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
@@ -95,7 +95,7 @@ export function PredictiveMaintenanceClient({
                     Your Car&apos;s Health Report
                   </h1>
                   <p className="text-muted-foreground mt-2">
-                    Here&apos;s what our AI found after checking your car
+                    A sample report with fixed numbers
                   </p>
                 </div>
                 <div className="flex items-center gap-4">
@@ -178,7 +178,7 @@ export function PredictiveMaintenanceClient({
                 Parts That May Need Fixing Soon
               </h2>
               <div className="text-sm text-muted-foreground">
-                AI-powered predictions based on 90+ data points
+                Sample data
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
